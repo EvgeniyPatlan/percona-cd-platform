@@ -67,6 +67,7 @@ module "ec2_cleanup_lambda" {
   handler             = "index.lambda_handler"
   runtime             = local.cleanup_lambda_runtime
   schedule_expression = local.ec2_cleanup.schedule
+  memory_size         = 256
   timeout             = local.ec2_cleanup.timeout
 
   environment_variables = {
