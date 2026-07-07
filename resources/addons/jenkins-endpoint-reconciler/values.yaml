@@ -3,7 +3,7 @@
 # CronJob schedule. K8s minimum granularity is 1 minute; that's also our
 # upper bound on staleness for the EndpointSlice → master IP mapping.
 # SpotFleet replacements take 2-5 min so 1-min is comfortably below that.
-schedule: "* * * * *"
+schedule: "*/2 * * * *"
 
 # Container image: built from images/jenkins-endpoint-reconciler (boto3 +
 # kubernetes baked in) and pushed to ECR under the percona-cd/ namespace.
