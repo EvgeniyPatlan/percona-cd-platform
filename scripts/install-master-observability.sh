@@ -60,7 +60,7 @@ else:
     print(parsed, end="")
 ')
 [[ -n "${token}" ]] || { echo "alloy-fetch-token: empty bearer" >&2; exit 1; }
-token_tmp=/etc/alloy/gateway-token.tmp
+token_tmp=$(mktemp /etc/alloy/gateway-token.XXXXXX)
 printf '%s' "${token}" > "${token_tmp}"
 chown root:alloy "${token_tmp}"
 chmod 0440 "${token_tmp}"
