@@ -120,7 +120,7 @@ def download_junit_xmls(
         if not fname.startswith("junit_") or not fname.endswith(".xml"):
             continue
         artifact_url = f"{base_url.rstrip('/')}/job/{job}/{build_number}/artifact/{rel_path}"
-        local_path = dest_dir / fname
+        local_path = dest_dir / Path(fname).name
         _download_file(artifact_url, local_path, username, token)
         downloaded.append(local_path)
 
