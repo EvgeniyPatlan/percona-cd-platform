@@ -1,4 +1,4 @@
-# Default class — multi-AZ, gp3, Delete on PVC delete.
+# Default class — gp3, single-AZ (us-east-1a), Delete on PVC delete.
 # tagSpecification_* propagates tags onto the AWS EBS volume — required so the
 # percona-dev-admin volume-cleanup Lambda doesn't reap "available" volumes
 # (it checks for the PerconaKeep tag). iit-billing-tag handles billing rollup.
@@ -11,6 +11,10 @@ metadata:
 provisioner: ebs.csi.aws.com
 volumeBindingMode: WaitForFirstConsumer
 reclaimPolicy: Delete
+allowedTopologies:
+  - matchLabelExpressions:
+      - key: topology.ebs.csi.aws.com/zone
+        values: ["us-east-1a"]
 parameters:
   type: gp3
   encrypted: "true"
