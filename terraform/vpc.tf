@@ -125,6 +125,13 @@ module "vpc_endpoints" {
       private_dns_enabled = true
       tags                = { Name = "${local.cluster_name}-ec2" }
     }
+    secretsmanager = {
+      service             = "secretsmanager"
+      service_type        = "Interface"
+      subnet_ids          = module.vpc.private_subnets
+      private_dns_enabled = true
+      tags                = { Name = "${local.cluster_name}-secretsmanager" }
+    }
   }
 
   tags = local.tags
