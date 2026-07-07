@@ -123,7 +123,10 @@ def cmd_apply(host):
         j += 1
     new = [(" " * content_indent + cl).rstrip() if cl.strip() else "" for cl in cfg.split("\n")]
     out = lines[:ki + 1] + new + lines[j:]
-    open(V, "w").write("\n".join(out))
+    tmp = V + ".tmp"
+    with open(tmp, "w") as f:
+        f.write("\n".join(out))
+    os.replace(tmp, V)
     print(f"applied generated {key} into {os.path.relpath(V, REPO)} "
           f"(replaced lines {ki+2}..{j}, {len(new)} new content lines)")
     cmd_check(host)
