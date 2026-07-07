@@ -242,7 +242,7 @@ flock -n 9 || { echo "graceful-stop: another drain is already running, skipping"
 INSTANCE_REGION=$(curl -fsS -H "X-aws-ec2-metadata-token: $IMDS_TOKEN" http://169.254.169.254/latest/meta-data/placement/availability-zone | sed -e 's/[a-z]$//')
 TOKEN=$(aws secretsmanager get-secret-value \
     --region "$INSTANCE_REGION" \
-    --secret-id ps3.cd/jenkins/admin-api-token \
+    --secret-id ${jenkins_short}.cd/jenkins/admin-api-token \
     --query SecretString --output text) || {
     echo "graceful-stop: SM fetch failed; falling back to systemctl stop" >&2
     systemctl stop jenkins
