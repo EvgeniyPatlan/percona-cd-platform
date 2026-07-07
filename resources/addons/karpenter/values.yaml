@@ -9,7 +9,7 @@ karpenter:
   controller:
     resources:
       requests: { cpu: "200m", memory: "512Mi" }
-      limits: { cpu: "1", memory: "1Gi" }
+      limits: { cpu: "2", memory: "1Gi" }
   nodeSelector:
     workload.percona.com/tier: bootstrap
   # Bootstrap-tier toleration: paired with the `CriticalAddonsOnly:NoSchedule`
