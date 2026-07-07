@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: tls-cert-expiry-alerts
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/part-of: jenkins-uptime
+    app.kubernetes.io/component: alerts
+spec:
+  groups:
+    - name: tls-cert.alerts
+      rules:
+        - alert: TLSCertExpiringSoon
+          expr: (min by (instance) (probe_ssl_earliest_cert_expiry) - time()) / 86400 < 30
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: A probed TLS certificate expires in under 30 days.
