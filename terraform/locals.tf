@@ -11,6 +11,17 @@ locals {
   # `tags` argument should pass `local.tags` so the merged set is consistent.
   tags = var.tags
 
+  ssh_key_engineers = [
+    "anderson.nogueira",
+    "alex.miroshnychenko",
+    "eduardo.casarero",
+    "evgeniy.patlan",
+    "santiago.ruiz",
+    "surabhi.bhat",
+    "talha.rizwan",
+    "vadim.yalovets",
+  ]
+
   # State bucket name — single source of truth referenced by docs/runbooks/.
   # Native S3 locking (use_lockfile in backend.tf) writes a sibling .tflock
   # object next to the state file; no separate lock service needed.

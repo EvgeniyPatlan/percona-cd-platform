@@ -84,16 +84,7 @@ module "pmm" {
     { port = 8080, cidr = module.vpc.vpc_cidr_block },
   ]
 
-  ssh_key_engineers = [
-    "anderson.nogueira",
-    "alex.miroshnychenko",
-    "eduardo.casarero",
-    "evgeniy.patlan",
-    "santiago.ruiz",
-    "surabhi.bhat",
-    "talha.rizwan",
-    "vadim.yalovets",
-  ]
+  ssh_key_engineers = local.ssh_key_engineers
 
   # The 6-CIDR fleet baseline (module default) plus the pmm QA engineer's
   # address. This is the "pmm differs" delta the module variable description

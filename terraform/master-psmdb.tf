@@ -97,16 +97,7 @@ module "psmdb" {
     { port = 8080, cidr = module.vpc.vpc_cidr_block },
   ]
 
-  ssh_key_engineers = [
-    "anderson.nogueira",
-    "alex.miroshnychenko",
-    "eduardo.casarero",
-    "evgeniy.patlan",
-    "santiago.ruiz",
-    "surabhi.bhat",
-    "talha.rizwan",
-    "vadim.yalovets",
-  ]
+  ssh_key_engineers = local.ssh_key_engineers
 
   # Declarative init.groovy.d delivered via the module-created S3 bucket
   # (jenkins-psmdb-init-config). Content moved byte-identically off the live
