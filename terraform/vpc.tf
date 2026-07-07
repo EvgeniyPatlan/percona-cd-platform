@@ -100,28 +100,28 @@ module "vpc_endpoints" {
     ecr_api = {
       service             = "ecr.api"
       service_type        = "Interface"
-      subnet_ids          = module.vpc.private_subnets
+      subnet_ids          = [module.vpc.private_subnets[0]]
       private_dns_enabled = true
       tags                = { Name = "${local.cluster_name}-ecr-api" }
     }
     ecr_dkr = {
       service             = "ecr.dkr"
       service_type        = "Interface"
-      subnet_ids          = module.vpc.private_subnets
+      subnet_ids          = [module.vpc.private_subnets[0]]
       private_dns_enabled = true
       tags                = { Name = "${local.cluster_name}-ecr-dkr" }
     }
     sts = {
       service             = "sts"
       service_type        = "Interface"
-      subnet_ids          = module.vpc.private_subnets
+      subnet_ids          = [module.vpc.private_subnets[0]]
       private_dns_enabled = true
       tags                = { Name = "${local.cluster_name}-sts" }
     }
     ec2 = {
       service             = "ec2"
       service_type        = "Interface"
-      subnet_ids          = module.vpc.private_subnets
+      subnet_ids          = [module.vpc.private_subnets[0]]
       private_dns_enabled = true
       tags                = { Name = "${local.cluster_name}-ec2" }
     }
