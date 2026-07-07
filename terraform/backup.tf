@@ -52,7 +52,32 @@ resource "aws_backup_plan" "daily" {
     lifecycle {
       delete_after = 14
     }
+
+    copy_action {
+      destination_vault_arn = aws_backup_vault.dr.arn
+
+      lifecycle {
+        delete_after = 14
+      }
+    }
   }
+
+  tags = local.tags
+}
+
+resource "aws_kms_key" "backup_dr" {
+  provider                = aws.us-west-2
+  description             = "AWS Backup DR copy encryption — ${local.cluster_name}"
+  deletion_window_in_days = 7
+  enable_key_rotation     = true
+
+  tags = local.tags
+}
+
+resource "aws_backup_vault" "dr" {
+  provider    = aws.us-west-2
+  name        = "${local.cluster_name}-backups-dr"
+  kms_key_arn = aws_kms_key.backup_dr.arn
 
   tags = local.tags
 }
