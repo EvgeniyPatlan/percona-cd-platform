@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: jenkins-uptime-alerts
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/part-of: jenkins-uptime
+    app.kubernetes.io/component: alerts
+spec:
+  groups:
+    - name: jenkins-uptime.alerts
+      rules:
+        - alert: JenkinsMasterDown
+          expr: jenkins:master_healthy == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: A Jenkins master is unhealthy (probe down or metrics stale).
+        - alert: JenkinsPushPipelineStale
+          expr: jenkins:master_last_push_age_seconds > 900
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: A Jenkins master has not pushed metrics for over 15 minutes.
