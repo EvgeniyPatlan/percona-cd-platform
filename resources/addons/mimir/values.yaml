@@ -319,6 +319,18 @@ mimir-distributed:
       minAvailable: 0
       maxUnavailable: null  # clear chart default; K8s rejects both being set
 
+  chunks-cache:
+    enabled: true
+    allocatedMemory: 512
+  index-cache:
+    enabled: true
+    allocatedMemory: 512
+  metadata-cache:
+    enabled: true
+    allocatedMemory: 128
+  results-cache:
+    enabled: true
+    allocatedMemory: 256
   alertmanager:
     enabled: true
     replicas: 1
