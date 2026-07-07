@@ -77,11 +77,20 @@ def gh_latest(owner_repo: str, prefix: str | None = None) -> str:
     return "?"
 
 
-def helm_latest(repo_url: str, chart: str) -> str:
+_HELM_INDEX_CACHE: dict = {}
+
+
+def _helm_index(url: str):
     import yaml
+    if url not in _HELM_INDEX_CACHE:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+            _HELM_INDEX_CACHE[url] = yaml.safe_load(r)
+    return _HELM_INDEX_CACHE[url]
+
+
+def helm_latest(repo_url: str, chart: str) -> str:
     url = f"{repo_url.rstrip('/')}/index.yaml"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
-        idx = yaml.safe_load(r)
+    idx = _helm_index(url)
     entries = idx.get("entries", {}).get(chart, [])
     for e in entries:  # index is semver-desc; take the first stable entry
         if "-" not in str(e.get("version", "")):
