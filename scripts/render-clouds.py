@@ -130,7 +130,7 @@ def cmd_apply(host):
 
 def cmd_check(host):
     rendered = render_configscript(host)
-    aliases = re.findall(r"(?:^|\s)[&*]id\d+\b", rendered)
+    aliases = re.findall(r"(?:^|\s)[&*]id\d+\b", committed_configscript(host))
     if aliases:
         print(f"DRIFT [{host}]: configScript emits {len(aliases)} YAML anchors/aliases; "
               f"JCasC (SnakeYAML) caps aliases at 50 and the reload fails. The dumper must ignore_aliases."); sys.exit(1)
