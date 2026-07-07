@@ -225,9 +225,10 @@ def cleanup_failed_stack(stack_name: str, region: str) -> bool:
     try:
         cfn = boto3.client("cloudformation", region_name=region)
         ec2 = boto3.client("ec2", region_name=region)
-        events = cfn.describe_stack_events(StackName=stack_name)
+        paginator = cfn.get_paginator("describe_stack_events")
+        stack_events = [ev for page in paginator.paginate(StackName=stack_name) for ev in page["StackEvents"]]
         failed: dict[str, dict[str, Any]] = {}
-        for ev in events["StackEvents"]:
+        for ev in stack_events:
             if ev.get("ResourceStatus") == "DELETE_FAILED":
                 lid = ev["LogicalResourceId"]
                 failed.setdefault(lid, {"Type": ev["ResourceType"], "PhysicalId": ev.get("PhysicalResourceId")})
