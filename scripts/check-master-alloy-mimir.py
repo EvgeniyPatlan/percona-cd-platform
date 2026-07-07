@@ -48,12 +48,13 @@ def enumerate_masters() -> list[dict]:
     # k8s: one directory per in-cluster controller instance. The directory name
     # is the Mimir master label verbatim (e.g. ps3-k8s).
     inst_dir = os.path.join(ROOT, "resources/jenkins/master/instances")
+    if not os.path.isdir(inst_dir):
+        raise SystemExit(f"check-master-alloy-mimir: expected instances dir missing: {inst_dir}")
     k8s_names: list[str] = []
-    if os.path.isdir(inst_dir):
-        for name in sorted(os.listdir(inst_dir)):
-            if os.path.isdir(os.path.join(inst_dir, name)):
-                k8s_names.append(name)
-                masters.append({"inst": name, "arch": "k8s", "label": name})
+    for name in sorted(os.listdir(inst_dir)):
+        if os.path.isdir(os.path.join(inst_dir, name)):
+            k8s_names.append(name)
+            masters.append({"inst": name, "arch": "k8s", "label": name})
 
     # EC2 masters: terraform/master-<inst>.tf. Carrying the jenkins-master
     # module => tf-managed; otherwise it is the legacy CFN master (pg). A master
