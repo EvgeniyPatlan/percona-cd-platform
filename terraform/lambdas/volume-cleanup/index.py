@@ -113,7 +113,7 @@ def _process_region(
 
 
 def lambda_handler(event: dict[str, Any] | None, context: Any) -> dict[str, Any]:
-    dry_run: bool = os.environ.get("DRY_RUN", "true").lower() == "true"
+    dry_run: bool = os.environ.get("DRY_RUN", "true").strip().lower() != "false"
     min_age_hours: int = _min_age_hours()
     cutoff: datetime = datetime.now(timezone.utc) - timedelta(hours=min_age_hours)
 

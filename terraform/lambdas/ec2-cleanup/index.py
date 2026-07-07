@@ -65,7 +65,7 @@ SkippedInfo = dict[str, str]
 
 
 def _dry_run() -> bool:
-    return os.environ.get("DRY_RUN", "true").lower() == "true"
+    return os.environ.get("DRY_RUN", "true").strip().lower() != "false"
 
 
 def _eks_skip_pattern() -> str:
