@@ -80,6 +80,10 @@ resource "aws_secretsmanager_secret" "authentik_config" {
   name        = "percona-ci-platform/authentik/config"
   description = "Authentik runtime secrets — synced to k8s by ESO into Secret 'authentik-config'"
 
+  replica {
+    region = "us-west-2"
+  }
+
   tags = merge(local.tags, {
     app = "authentik"
   })
