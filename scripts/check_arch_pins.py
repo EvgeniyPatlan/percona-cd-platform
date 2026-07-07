@@ -125,6 +125,9 @@ def main() -> int:
             print(f"  - {finding}")
         return 1
 
+    if scanned == 0:
+        print("check_arch_pins: FAIL -- no manifests scanned (scan dirs empty or renamed)")
+        return 1
     print(f"check_arch_pins: OK ({scanned} manifests scanned, target {target})")
     return 0
 
