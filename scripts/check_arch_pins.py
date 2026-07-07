@@ -111,7 +111,8 @@ def main() -> int:
                 continue
             try:
                 docs = list(yaml.safe_load_all(text))
-            except yaml.YAMLError:
+            except yaml.YAMLError as e:
+                findings.append(f"{rel}: unparseable YAML ({type(e).__name__})")
                 continue
             scanned += 1
             for doc in docs:
