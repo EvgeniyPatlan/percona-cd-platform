@@ -4,6 +4,9 @@ metadata:
   name: addons
   namespace: argocd
 spec:
+  syncPolicy:
+    preserveResourcesOnDeletion: true
+    applicationsSync: create-update
   generators:
     - matrix:
         generators:
