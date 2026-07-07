@@ -52,6 +52,7 @@ resource "aws_route" "eks_private_to_ps3" {
   route_table_id            = each.value
   destination_cidr_block    = module.ps3_arm_fleet.vpc_cidr
   vpc_peering_connection_id = aws_vpc_peering_connection.ps3.id
+  depends_on                = [aws_vpc_peering_connection_accepter.ps3]
 }
 
 resource "aws_route" "ps3_to_eks" {
@@ -60,4 +61,5 @@ resource "aws_route" "ps3_to_eks" {
   route_table_id            = each.value
   destination_cidr_block    = module.vpc.vpc_cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection.ps3.id
+  depends_on                = [aws_vpc_peering_connection_accepter.ps3]
 }

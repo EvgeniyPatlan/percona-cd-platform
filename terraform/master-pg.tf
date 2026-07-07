@@ -146,6 +146,7 @@ resource "aws_route" "eks_private_to_pg" {
   route_table_id            = each.value
   destination_cidr_block    = module.pg.vpc_cidr
   vpc_peering_connection_id = aws_vpc_peering_connection.pg.id
+  depends_on                = [aws_vpc_peering_connection_accepter.pg]
 }
 
 # Statically-keyed map (not toset over the IDs): the route-table ID is
@@ -157,4 +158,5 @@ resource "aws_route" "pg_to_eks" {
   route_table_id            = each.value
   destination_cidr_block    = module.vpc.vpc_cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection.pg.id
+  depends_on                = [aws_vpc_peering_connection_accepter.pg]
 }

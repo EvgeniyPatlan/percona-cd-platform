@@ -159,6 +159,7 @@ resource "aws_route" "eks_private_to_ps80" {
   route_table_id            = each.value
   destination_cidr_block    = module.ps80.vpc_cidr
   vpc_peering_connection_id = aws_vpc_peering_connection.ps80.id
+  depends_on                = [aws_vpc_peering_connection_accepter.ps80]
 }
 
 resource "aws_route" "ps80_to_eks" {
@@ -167,4 +168,5 @@ resource "aws_route" "ps80_to_eks" {
   route_table_id            = each.value
   destination_cidr_block    = module.vpc.vpc_cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection.ps80.id
+  depends_on                = [aws_vpc_peering_connection_accepter.ps80]
 }

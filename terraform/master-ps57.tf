@@ -160,6 +160,7 @@ resource "aws_route" "eks_private_to_ps57" {
   route_table_id            = each.value
   destination_cidr_block    = module.ps57.vpc_cidr
   vpc_peering_connection_id = aws_vpc_peering_connection.ps57.id
+  depends_on                = [aws_vpc_peering_connection_accepter.ps57]
 }
 
 resource "aws_route" "ps57_to_eks" {
@@ -168,4 +169,5 @@ resource "aws_route" "ps57_to_eks" {
   route_table_id            = each.value
   destination_cidr_block    = module.vpc.vpc_cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection.ps57.id
+  depends_on                = [aws_vpc_peering_connection_accepter.ps57]
 }

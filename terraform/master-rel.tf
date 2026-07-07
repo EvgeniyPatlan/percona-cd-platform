@@ -158,6 +158,7 @@ resource "aws_route" "eks_private_to_rel" {
   route_table_id            = each.value
   destination_cidr_block    = module.rel.vpc_cidr
   vpc_peering_connection_id = aws_vpc_peering_connection.rel.id
+  depends_on                = [aws_vpc_peering_connection_accepter.rel]
 }
 
 # Statically-keyed map (not toset over the IDs): the rel VPC is created in
@@ -170,4 +171,5 @@ resource "aws_route" "rel_to_eks" {
   route_table_id            = each.value
   destination_cidr_block    = module.vpc.vpc_cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection.rel.id
+  depends_on                = [aws_vpc_peering_connection_accepter.rel]
 }

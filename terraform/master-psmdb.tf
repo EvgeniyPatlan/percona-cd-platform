@@ -182,6 +182,7 @@ resource "aws_route" "eks_private_to_psmdb" {
   route_table_id            = each.value
   destination_cidr_block    = module.psmdb.vpc_cidr
   vpc_peering_connection_id = aws_vpc_peering_connection.psmdb.id
+  depends_on                = [aws_vpc_peering_connection_accepter.psmdb]
 }
 
 # Statically-keyed map (not toset over the IDs): the psmdb VPC is created in
@@ -194,4 +195,5 @@ resource "aws_route" "psmdb_to_eks" {
   route_table_id            = each.value
   destination_cidr_block    = module.vpc.vpc_cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection.psmdb.id
+  depends_on                = [aws_vpc_peering_connection_accepter.psmdb]
 }
