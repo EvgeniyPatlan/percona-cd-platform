@@ -115,7 +115,7 @@ def has_valid_billing_tag(tags_dict: dict[str, str]) -> bool:
     if not tag_value:
         return False
     try:
-        exp = int(tag_value)
+        exp = int(float(tag_value))
     except ValueError:
         logger.info(f"Valid billing tag category: {tag_value}")
         return True
