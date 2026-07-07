@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # MTR test-history ingest image (PS-10541). Run by the mtr-ingest CronJob
 # (resources/addons/mtr). Pushed to ECR under the percona-cd/ namespace:
 #   <account>.dkr.ecr.<region>.amazonaws.com/percona-cd/mtr-ingest:<tag>
@@ -21,7 +22,8 @@ COPY LICENSE NOTICE README.md /licenses/
 
 # Install the package + the Postgres extra into the system environment; the
 # `mtr-backfill` console script lands on PATH. uv is the project standard.
-RUN uv pip install --system --no-cache '.[pg]'
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv pip install --system '.[pg]'
 
 # Run unprivileged; matches the CronJob securityContext (runAsUser 65532).
 USER 65532:65532

@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # jenkins-endpoint-reconciler image (ADR 0019, PS-10945). Reconciles EC2
 # Jenkins master IPs into K8s EndpointSlices for the jenkins-ingress proxy.
 # Pushed to ECR under percona-cd/, run by the reconciler CronJob
@@ -18,7 +19,8 @@ WORKDIR /app
 COPY reconcile.py ./
 # Legal: license + attribution files, carried into the distributed image.
 COPY LICENSE NOTICE README.md /licenses/
-RUN uv pip install --system --no-cache 'boto3==1.36.*' 'kubernetes==31.*'
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv pip install --system 'boto3==1.36.*' 'kubernetes==31.*'
 
 USER 65532:65532
 ENTRYPOINT ["python", "/app/reconcile.py"]
