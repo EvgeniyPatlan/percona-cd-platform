@@ -90,7 +90,7 @@ locals {
   }
 
   ec2_cleanup = {
-    schedule         = "rate(5 minutes)"
+    schedule         = "rate(15 minutes)"
     timeout          = 120
     dry_run          = "false" # armed 2026-06-09 after clean dry-run cycles
     eks_skip_pattern = "pe-.*"
