@@ -64,6 +64,8 @@ jobs:
         with:
           context: images/jenkins
           platforms: linux/amd64
+          cache-from: type=gha,scope=jenkins-amd64
+          cache-to: type=gha,mode=max,scope=jenkins-amd64
           load: true
           push: false
           tags: jenkins-percona:pr-${{ github.sha }}
@@ -74,6 +76,8 @@ jobs:
         with:
           context: images/jenkins
           platforms: linux/arm64
+          cache-from: type=gha,scope=jenkins-arm64
+          cache-to: type=gha,mode=max,scope=jenkins-arm64
           load: true
           push: false
           tags: jenkins-percona:pr-arm64-${{ github.sha }}
@@ -124,6 +128,8 @@ jobs:
         with:
           context: images/jenkins
           platforms: linux/amd64
+          cache-from: type=gha,scope=jenkins-amd64
+          cache-to: type=gha,mode=max,scope=jenkins-amd64
           load: true
           push: false
           tags: jenkins-percona:${{ github.sha }}
@@ -134,6 +140,8 @@ jobs:
         with:
           context: images/jenkins
           platforms: linux/arm64
+          cache-from: type=gha,scope=jenkins-arm64
+          cache-to: type=gha,mode=max,scope=jenkins-arm64
           load: true
           push: false
           tags: jenkins-percona:arm64-${{ github.sha }}
@@ -155,6 +163,8 @@ jobs:
         with:
           context: images/jenkins
           platforms: linux/amd64,linux/arm64
+          cache-from: type=gha,scope=jenkins-multi
+          cache-to: type=gha,mode=max,scope=jenkins-multi
           push: true
           provenance: true
           sbom: true

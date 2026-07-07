@@ -78,6 +78,8 @@ jobs:
         with:
           context: images/mtr-ingest
           platforms: linux/amd64
+          cache-from: type=gha,scope=mtr-ingest-amd64
+          cache-to: type=gha,mode=max,scope=mtr-ingest-amd64
           load: true
           push: false
           tags: mtr-ingest:pr-amd64-${{ github.sha }}
@@ -88,6 +90,8 @@ jobs:
         with:
           context: images/mtr-ingest
           platforms: linux/arm64
+          cache-from: type=gha,scope=mtr-ingest-arm64
+          cache-to: type=gha,mode=max,scope=mtr-ingest-arm64
           load: true
           push: false
           tags: mtr-ingest:pr-arm64-${{ github.sha }}
@@ -127,6 +131,8 @@ jobs:
         with:
           context: images/mtr-ingest
           platforms: linux/amd64
+          cache-from: type=gha,scope=mtr-ingest-amd64
+          cache-to: type=gha,mode=max,scope=mtr-ingest-amd64
           load: true
           push: false
           tags: mtr-ingest:amd64-${{ github.sha }}
@@ -137,6 +143,8 @@ jobs:
         with:
           context: images/mtr-ingest
           platforms: linux/arm64
+          cache-from: type=gha,scope=mtr-ingest-arm64
+          cache-to: type=gha,mode=max,scope=mtr-ingest-arm64
           load: true
           push: false
           tags: mtr-ingest:arm64-${{ github.sha }}
@@ -158,6 +166,8 @@ jobs:
         with:
           context: images/mtr-ingest
           platforms: linux/amd64,linux/arm64
+          cache-from: type=gha,scope=mtr-ingest-multi
+          cache-to: type=gha,mode=max,scope=mtr-ingest-multi
           push: true
           provenance: true
           sbom: true

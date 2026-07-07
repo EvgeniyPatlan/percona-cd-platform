@@ -61,6 +61,8 @@ jobs:
         with:
           context: images/jenkins-endpoint-reconciler
           platforms: linux/amd64
+          cache-from: type=gha,scope=reconciler-amd64
+          cache-to: type=gha,mode=max,scope=reconciler-amd64
           load: true
           push: false
           tags: reconciler:pr-amd64-${{ github.sha }}
@@ -71,6 +73,8 @@ jobs:
         with:
           context: images/jenkins-endpoint-reconciler
           platforms: linux/arm64
+          cache-from: type=gha,scope=reconciler-arm64
+          cache-to: type=gha,mode=max,scope=reconciler-arm64
           load: true
           push: false
           tags: reconciler:pr-arm64-${{ github.sha }}
@@ -112,6 +116,8 @@ jobs:
         with:
           context: images/jenkins-endpoint-reconciler
           platforms: linux/amd64
+          cache-from: type=gha,scope=reconciler-amd64
+          cache-to: type=gha,mode=max,scope=reconciler-amd64
           load: true
           push: false
           tags: reconciler:amd64-${{ github.sha }}
@@ -122,6 +128,8 @@ jobs:
         with:
           context: images/jenkins-endpoint-reconciler
           platforms: linux/arm64
+          cache-from: type=gha,scope=reconciler-arm64
+          cache-to: type=gha,mode=max,scope=reconciler-arm64
           load: true
           push: false
           tags: reconciler:arm64-${{ github.sha }}
@@ -143,6 +151,8 @@ jobs:
         with:
           context: images/jenkins-endpoint-reconciler
           platforms: linux/amd64,linux/arm64
+          cache-from: type=gha,scope=reconciler-multi
+          cache-to: type=gha,mode=max,scope=reconciler-multi
           push: true
           provenance: true
           sbom: true
