@@ -25,6 +25,7 @@ resource "aws_kms_key" "backup" {
   description             = "AWS Backup vault encryption — ${local.cluster_name}"
   deletion_window_in_days = 7
   enable_key_rotation     = true
+  multi_region            = true
 
   tags = local.tags
 }
