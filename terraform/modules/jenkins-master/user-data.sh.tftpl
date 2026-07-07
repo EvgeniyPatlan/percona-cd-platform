@@ -252,17 +252,20 @@ TOKEN=$(aws secretsmanager get-secret-value \
 }
 USER="api-admin"
 BASE="http://127.0.0.1:8080"
-curl -fsS -u "$USER:$TOKEN" -X POST \
+CURLRC=$(mktemp); chmod 600 "$CURLRC"
+printf 'user = "%s:%s"\n' "$USER" "$TOKEN" > "$CURLRC"
+curl -fsS -K "$CURLRC" -X POST \
     "$BASE/quietDown?reason=EC2%20Spot%20interruption" || true
 deadline=$(( $(date +%s) + 85 ))
 while [ "$(date +%s)" -lt "$deadline" ]; do
-    busy=$(curl -fsS -u "$USER:$TOKEN" "$BASE/computer/api/json?tree=busyExecutors" \
+    busy=$(curl -fsS -K "$CURLRC" "$BASE/computer/api/json?tree=busyExecutors" \
            | jq -r '.busyExecutors // 0') || busy=0
     [ "$busy" -le 0 ] && break
     echo "graceful-stop: busyExecutors=$busy (deadline in $((deadline - $(date +%s)))s)" >&2
     sleep 3
 done
-curl -fsS -u "$USER:$TOKEN" -X POST "$BASE/safeExit" || true
+curl -fsS -K "$CURLRC" -X POST "$BASE/safeExit" || true
+rm -f "$CURLRC"
 sleep 5
 cp /var/log/jenkins/jenkins.log /mnt/jenkins-latest.log || true
 umount /mnt || true
