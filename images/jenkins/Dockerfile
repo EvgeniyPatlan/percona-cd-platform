@@ -31,7 +31,8 @@ RUN jenkins-plugin-cli \
 
 # init.groovy.d (persistent + one-time groovy). Present in the tree today but
 # never COPYed -> add it so the baked image carries the boot hooks.
-COPY groovy/ /usr/share/jenkins/ref/init.groovy.d/
+COPY groovy/persistent/ /usr/share/jenkins/ref/init.groovy.d/
+COPY groovy/one-time/ /usr/share/jenkins/ref/init.groovy.d/
 
 # Custom Percona plugin FORKS (hetzner-cloud, ec2). Staged by fetch-hpis.sh as
 # <id>.jpi (SHA-verified against percona-plugins.lock.json) BEFORE the build; the

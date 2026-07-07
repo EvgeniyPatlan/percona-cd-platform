@@ -4,6 +4,11 @@
 import jenkins.model.Jenkins
 import hudson.triggers.TimerTrigger
 
+def flag = new File("/var/jenkins_home/.clone-initialized")
+if (flag.exists()) {
+  return
+}
+
 def disabled = []
 Jenkins.instance.getAllItems(Job).each { job ->
   def toRemove = job.triggers.findAll { k, v -> v instanceof TimerTrigger }
@@ -19,5 +24,5 @@ if (disabled) {
   println "No cron triggers found"
 }
 
-// Self-delete
+flag.createNewFile()
 new File("/var/jenkins_home/init.groovy.d/disable-crons.groovy").delete()
