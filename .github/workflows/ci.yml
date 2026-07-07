@@ -41,6 +41,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/.terraform.d/plugin-cache
+          key: tf-plugins-${{ hashFiles('terraform/.terraform.lock.hcl') }}
       - uses: opentofu/setup-opentofu@v2
         with:
           tofu_version: 1.11.6
@@ -54,7 +58,11 @@ jobs:
       # (job filesystems do not persist between jobs).
       - name: tofu init -backend=false
         working-directory: terraform
-        run: tofu init -backend=false
+        env:
+          TF_PLUGIN_CACHE_DIR: /home/runner/.terraform.d/plugin-cache
+        run: |
+          mkdir -p "$TF_PLUGIN_CACHE_DIR"
+          tofu init -backend=false
       # tflint is intentionally NOT run after validate: its terraform plugin
       # doesn't understand OpenTofu 1.8+ early-eval
       # (`module.source = local.modules.<x>.source`), which this repo uses as
