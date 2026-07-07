@@ -168,6 +168,8 @@ authentik:
         userPasswordKey: AUTHENTIK_POSTGRESQL__PASSWORD
         adminPasswordKey: AUTHENTIK_POSTGRESQL__PASSWORD
     primary:
+      pdb:
+        create: false
       persistence:
         enabled: true
         storageClass: gp3-monitoring-1a-retain
