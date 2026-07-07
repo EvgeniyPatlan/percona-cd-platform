@@ -77,6 +77,12 @@ data "aws_iam_policy_document" "jenkins_controller" {
       "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/*-worker",
       "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/*-slave",
     ]
+
+    condition {
+      test     = "StringEquals"
+      variable = "iam:PassedToService"
+      values   = ["ec2.amazonaws.com"]
+    }
   }
 
   # The plugin lists roles / instance-profiles to populate its config UI dropdowns.
