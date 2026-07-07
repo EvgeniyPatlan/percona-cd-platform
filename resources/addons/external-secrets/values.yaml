@@ -4,6 +4,10 @@ external-secrets:
     name: external-secrets
   installCRDs: true
 
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 256Mi }
+
   # Robustness: HA all three components with PDBs and system-critical priority.
   replicaCount: 2
   priorityClassName: platform-system-critical
@@ -22,6 +26,9 @@ external-secrets:
 
   webhook:
     replicaCount: 2
+    resources:
+      requests: { cpu: 50m, memory: 128Mi }
+      limits: { memory: 128Mi }
     priorityClassName: platform-system-critical
     nodeSelector:
       workload.percona.com/tier: bootstrap
@@ -32,6 +39,9 @@ external-secrets:
 
   certController:
     replicaCount: 2
+    resources:
+      requests: { cpu: 50m, memory: 128Mi }
+      limits: { memory: 128Mi }
     priorityClassName: platform-system-critical
     nodeSelector:
       workload.percona.com/tier: bootstrap
