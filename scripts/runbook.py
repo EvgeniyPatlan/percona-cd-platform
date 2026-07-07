@@ -120,8 +120,10 @@ def rb_template_change(args):
     # The saved plan is consumed (or moot); tofu rejects stale plans anyway,
     # so a lingering terraform/tfplan only confuses the next run.
     plan_file = os.path.join(ROOT, "terraform", "tfplan")
-    if os.path.exists(plan_file):
+    try:
         os.remove(plan_file)
+    except FileNotFoundError:
+        pass
     evaluate_live(inst, src, args.yes)
     print("\nVERIFY:")
     print(f"  1. Probe build on the changed label (the only real proof).")
