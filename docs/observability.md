@@ -26,14 +26,14 @@ this page is the operator's tour.
                                           ▼                          ▼                                   ▼
                                          Mimir (distributed)         Loki (distributed)                Tempo (distributed)
                                          ────────────────────        ────────────────────              ────────────────────
-                                         distributor x3              distributor x3                   distributor x3
-                                         ingester x3 ─► S3           ingester x3 ─► S3                ingester x3 ─► S3
+                                         distributor x2              distributor x2                   distributor x2
+                                         ingester x1 ─► S3           ingester x1 ─► S3                ingester x1 ─► S3
                                          query-frontend x2           query-frontend x2                query-frontend x2
                                          querier x2                  querier x2                       querier x2
-                                         store-gateway x2            index-gateway x2                 compactor x1
+                                         store-gateway x1            index-gateway x1                 compactor x1
                                          compactor x1                compactor x1
                                          ruler x1                    ruler x1
-                                         alertmanager x3
+                                         alertmanager x1
                                           ▲
                                           │  in-cluster distributor URLs
                                           │

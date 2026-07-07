@@ -86,7 +86,7 @@ loki:
   # aware is on), three ingester replicas land one-per-host across the
   # cluster.
   distributor:
-    replicas: 1
+    replicas: 2
     priorityClassName: platform-default
     maxUnavailable: 1
     resources:
@@ -143,7 +143,7 @@ loki:
       enabled: false
 
   querier:
-    replicas: 1
+    replicas: 2
     priorityClassName: platform-default
     maxUnavailable: 1
     resources:
@@ -158,7 +158,7 @@ loki:
             app.kubernetes.io/component: querier
 
   queryFrontend:
-    replicas: 1
+    replicas: 2
     priorityClassName: platform-default
     maxUnavailable: 1
     resources:

@@ -33,7 +33,7 @@ tempo-distributed:
   # querier, queryFrontend) stay on the `default` Karpenter pool with
   # hostname topologySpread.
   distributor:
-    replicas: 1
+    replicas: 2
     priorityClassName: platform-default
     podDisruptionBudget:
       maxUnavailable: 1
@@ -97,7 +97,7 @@ tempo-distributed:
       whenScaled: Delete
 
   querier:
-    replicas: 1
+    replicas: 2
     priorityClassName: platform-default
     podDisruptionBudget:
       maxUnavailable: 1
@@ -106,7 +106,7 @@ tempo-distributed:
       limits: { memory: 1Gi }
 
   queryFrontend:
-    replicas: 1
+    replicas: 2
     priorityClassName: platform-default
     podDisruptionBudget:
       maxUnavailable: 1

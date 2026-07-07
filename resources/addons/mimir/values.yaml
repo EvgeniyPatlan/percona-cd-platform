@@ -146,7 +146,7 @@ mimir-distributed:
   # on-demand (queriers/distributors retry, so spot is acceptable -- this is
   # preference, not a pin).
   distributor:
-    replicas: 1
+    replicas: 2
     priorityClassName: platform-default
     resources:
       requests: { cpu: 500m, memory: 1Gi }
@@ -217,7 +217,7 @@ mimir-distributed:
       whenScaled: Delete
 
   querier:
-    replicas: 1
+    replicas: 2
     priorityClassName: platform-default
     resources:
       requests: { cpu: 200m, memory: 512Mi }
@@ -285,7 +285,7 @@ mimir-distributed:
       whenScaled: Delete
 
   query_frontend:
-    replicas: 1
+    replicas: 2
     priorityClassName: platform-default
     resources:
       requests: { cpu: 200m, memory: 512Mi }
