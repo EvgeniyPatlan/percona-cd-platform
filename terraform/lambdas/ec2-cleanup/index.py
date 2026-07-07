@@ -85,7 +85,11 @@ def _molecule_re() -> re.Pattern[str] | None:
 
 
 def _molecule_max_age_seconds() -> int:
-    return int(float(os.environ.get("MOLECULE_MAX_AGE_HOURS", "7")) * 3600)
+    try:
+        return int(float(os.environ.get("MOLECULE_MAX_AGE_HOURS", "7")) * 3600)
+    except ValueError:
+        logger.error("Invalid MOLECULE_MAX_AGE_HOURS; falling back to 7h")
+        return 7 * 3600
 
 
 def _regions() -> list[str]:
