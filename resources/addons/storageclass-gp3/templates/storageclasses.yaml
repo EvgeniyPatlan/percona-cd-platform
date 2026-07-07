@@ -14,8 +14,8 @@ reclaimPolicy: Delete
 parameters:
   type: gp3
   encrypted: "true"
-  iops: "3000"
-  throughput: "125"
+  iops: "6000"
+  throughput: "250"
   tagSpecification_1: "iit-billing-tag=percona-ci-platform"
   tagSpecification_2: "PerconaKeep=True"
   tagSpecification_3: "managed-by=ebs-csi-driver"
@@ -36,8 +36,8 @@ allowedTopologies:
 parameters:
   type: gp3
   encrypted: "true"
-  iops: "3000"
-  throughput: "125"
+  iops: "6000"
+  throughput: "250"
   tagSpecification_1: "iit-billing-tag=percona-ci-platform"
   tagSpecification_2: "PerconaKeep=True"
   tagSpecification_3: "managed-by=ebs-csi-driver"
@@ -71,8 +71,8 @@ allowedTopologies:
 parameters:
   type: gp3
   encrypted: "true"
-  iops: "3000"
-  throughput: "125"
+  iops: "6000"
+  throughput: "250"
   csi.storage.k8s.io/fstype: "xfs"
   tagSpecification_1: "iit-billing-tag=percona-ci-platform"
   tagSpecification_2: "PerconaKeep=True"
