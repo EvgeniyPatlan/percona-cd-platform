@@ -347,6 +347,10 @@ def process_region(
                     terminated.append(info)
                 else:
                     try:
+                        instance.reload()
+                        if not should_terminate(instance, molecule_re, molecule_max_age_s):
+                            skipped.append({"id": instance.id, "reason": "protected on re-check"})
+                            continue
                         instance.terminate()
                         terminated.append(info)
                         logger.info(f"Terminated {instance.id} in {region}")
