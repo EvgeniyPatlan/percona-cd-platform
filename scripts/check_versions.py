@@ -273,7 +273,7 @@ def main() -> int:
         except Exception as e:
             print(f"  AWS EKS query failed: {e}")
 
-    return 0
+    return 1 if drift else 0
 
 
 if __name__ == "__main__":
