@@ -284,6 +284,15 @@ def delete_eks_stack(cluster_name: str, region: str, dry_run: bool) -> bool:
         if has_valid_billing_tag(tags):
             logger.info(f"{stack_name} acquired a valid billing tag since scan; skipping deletion")
             return False
+        try:
+            eks = boto3.client("eks", region_name=region)
+            if eks.describe_cluster(name=cluster_name)["cluster"].get("status") == "ACTIVE":
+                logger.info(f"EKS cluster {cluster_name} is ACTIVE; skipping {stack_name} deletion")
+                return False
+        except ClientError as e:
+            if e.response.get("Error", {}).get("Code", "") != "ResourceNotFoundException":
+                logger.warning(f"Cannot verify EKS cluster {cluster_name}; skipping {stack_name} deletion to be safe")
+                return False
         if status == "DELETE_FAILED":
             if dry_run:
                 logger.info(f"DRY_RUN: would retry deletion of {stack_name}")

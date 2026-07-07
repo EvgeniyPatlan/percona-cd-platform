@@ -54,6 +54,13 @@ data "aws_iam_policy_document" "ec2_cleanup" {
     ]
     resources = ["*"]
   }
+
+  statement {
+    sid       = "VerifyEksClusterLive"
+    effect    = "Allow"
+    actions   = ["eks:DescribeCluster"]
+    resources = ["arn:aws:eks:*:${local.ec2_cleanup_acct}:cluster/*"]
+  }
 }
 
 module "ec2_cleanup_lambda" {
