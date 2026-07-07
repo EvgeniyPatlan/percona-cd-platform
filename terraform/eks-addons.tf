@@ -52,6 +52,8 @@ resource "aws_eks_addon" "coredns" {
     replicaCount = 2
   })
 
+  depends_on = [module.eks.eks_managed_node_groups]
+
   tags = local.tags
 }
 
