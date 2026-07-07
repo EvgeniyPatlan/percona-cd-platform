@@ -60,10 +60,14 @@ def _regions() -> list[str]:
 def _min_age_hours() -> int:
     raw = os.environ.get("MIN_AGE_HOURS", str(DEFAULT_MIN_AGE_HOURS))
     try:
-        return int(raw)
+        val = int(raw)
     except ValueError:
         logger.error(f"Invalid MIN_AGE_HOURS '{raw}'; falling back to {DEFAULT_MIN_AGE_HOURS}")
         return DEFAULT_MIN_AGE_HOURS
+    if val < 1:
+        logger.error(f"Non-positive MIN_AGE_HOURS '{raw}'; falling back to {DEFAULT_MIN_AGE_HOURS}")
+        return DEFAULT_MIN_AGE_HOURS
+    return val
 
 
 def _tags(volume: Any) -> dict[str, str]:
