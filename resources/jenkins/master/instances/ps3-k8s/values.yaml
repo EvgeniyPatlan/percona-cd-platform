@@ -13,6 +13,9 @@
 #   from the live controller export. line-length is disabled file-wide for that reason.
 jenkins:
   controller:
+    podDisruptionBudget:
+      enabled: true
+      maxUnavailable: 1
     # Alloy loopback sidecar (PS-11173 / metrics gap): scrape the Hetzner plugin's
     # /hetzner-prometheus endpoint and ship to Mimir. The endpoint enforces a
     # loopback-only peer check (HetznerPrometheusEndpoint 403s any non-127.0.0.1
