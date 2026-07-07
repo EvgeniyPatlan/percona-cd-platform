@@ -84,6 +84,8 @@ def api(base: str, path: str, **params) -> dict:
             return json.load(e)
         except Exception:
             return {"status": "error", "error": f"HTTP {e.code}"}
+    except urllib.error.URLError as e:
+        raise SystemExit(f"check-uptime-queries: Mimir unreachable ({e})")
 
 
 def rule_exprs() -> tuple[str, list[tuple[str, str]]]:
