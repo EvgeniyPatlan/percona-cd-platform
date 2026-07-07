@@ -201,11 +201,19 @@ data "aws_iam_policy_document" "autoscaling" {
     actions = [
       "autoscaling:DescribeAutoScalingGroups",
       "autoscaling:DescribeScalingActivities",
+    ]
+    resources = ["*"]
+  }
+
+  statement {
+    sid    = "Ec2FleetPluginAutoScalingWrite"
+    effect = "Allow"
+    actions = [
       "autoscaling:UpdateAutoScalingGroup",
       "autoscaling:SetDesiredCapacity",
       "autoscaling:TerminateInstanceInAutoScalingGroup",
     ]
-    resources = ["*"]
+    resources = ["arn:aws:autoscaling:*:*:autoScalingGroup:*:autoScalingGroupName/${var.short_name}-arm-*"]
   }
 }
 
