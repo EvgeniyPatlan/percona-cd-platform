@@ -923,7 +923,7 @@ SlaveTemplate getTemplate(String OSType, String AZ) {
         ConnectionStrategy.PUBLIC_DNS,              // connectionStrategy
         maxUseMap[OSType],                          // int maxTotalUses
         null,
-        HostKeyVerificationStrategyEnum.OFF,
+        HostKeyVerificationStrategyEnum.ACCEPT_NEW,
     )
 }
 

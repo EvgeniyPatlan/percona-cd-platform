@@ -191,7 +191,7 @@ SlaveTemplate getTemplate(String OSType, String AZ) {
         ConnectionStrategy.PUBLIC_DNS,              // connectionStrategy
         -1,                                         // int maxTotalUses
         null,
-        HostKeyVerificationStrategyEnum.OFF,
+        HostKeyVerificationStrategyEnum.ACCEPT_NEW,
     )
 }
 
